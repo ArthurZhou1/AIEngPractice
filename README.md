@@ -8,7 +8,7 @@ AI eng projects for AZTalksAI channel
 
 | 项目 | 做什么 | 对应视频 |
 |---|---|---|
-| [TravelPlanSkill](Projects/TravelPlanSkill/) | 说一句话生成可点击的旅行计划页面：多城市、来回交通、提前预约 Todo、行程自由调整、时间冲突提醒 | AI 工程实践第一期 |
+| [TripPlanner](Projects/TripPlanner/) | 说一句话生成可点击、可调整的旅行计划页面：多城市、来回交通、行程自由调整、改交通撞时间标红 | AI 工程实践第一期 |
 
 ## 目录结构
 
@@ -16,7 +16,7 @@ AI eng projects for AZTalksAI channel
 
 ```
 Projects/
-└── TravelPlanSkill/   # 旅行计划 Skill
+└── TripPlanner/   # 旅行计划 Skill（trip-planner）
 ```
 
 ## 许可证
