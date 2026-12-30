@@ -4,6 +4,8 @@
 
 ![页面长这样](https://img.shields.io/badge/单文件HTML-离线可用-brightgreen)
 
+> ⚠️ **许可证：不可商用。** 本项目采用 [PolyForm Noncommercial License 1.0.0](LICENSE)：个人学习、研究、爱好项目等非商业用途可以自由使用、修改和分享；**商业用途不在授权范围内**。
+
 页面包含：
 - 🧭 **路线总览**：出发地 → 城市A → 城市B → 出发地，点任意交通段跳到详情
 - ✅ **提前办 · Todo**：机票、酒店、门票预约、餐厅订位、签证、保险流量——按最晚办理时间排序，提前量醒目标注，带预订链接，勾选进度保存在浏览器里
@@ -25,17 +27,29 @@
 
 ## 怎么用
 
-### 方法一：给 AI 当 Skill 用（推荐）
-把这个仓库给你的 AI agent（Claude Code 等支持 SKILL.md 的工具），然后说：
+### 方法一：claude.ai 网页版（最简单，不用装任何东西）
 
-> 我从上海出发，东京 2 晚、京都 3 晚、大阪 2 晚，2 个人，预算 50 万日元，喜欢美食和老街，节奏适中。
+1. 在本仓库下载 **`travel-plan.zip`**（就在 `Projects/TravelPlanSkill/` 文件夹里，点开文件再点 Download；不要解压）。
+2. 打开 [claude.ai](https://claude.ai)，进 **Settings → Capabilities**，打开 **Code execution**（代码执行）。免费版 / Pro / Max 都可以上传 Skill。
+3. 进 **Customize → Skills**，点上传，把 `travel-plan.zip` 传上去。
+4. 新开一个对话，直接说你的需求，比如：
 
-AI 会按 `SKILL.md` 的流程收集信息，生成一个可点击的旅行计划页面给你。
+   > 我从上海出发，东京 2 晚、京都 3 晚、大阪 2 晚，2 个人，预算 50 万日元，喜欢美食和老街，节奏适中。帮我做旅行计划。
 
-### 方法二：复制 Prompt
-不用 Skill 框架也行：打开 `prompt.md`，把整段复制给任意 AI，填上你的需求。
+5. Claude 会生成一个 **`index.html`** 文件给你下载。下载后双击用浏览器打开，就是可点击的行程页面（离线也能看，可以直接发给同行的人）。
 
-### 方法三：自己改数据手动生成
+### 方法二：Claude Code（命令行）
+
+1. 下载本仓库，把 `Projects/TravelPlanSkill/` 文件夹复制到 `~/.claude/skills/` 并**改名为 `travel-plan`**（文件夹名必须和 Skill 名一致），即最终路径是 `~/.claude/skills/travel-plan/SKILL.md`。（也可以解压 `travel-plan.zip`，里面已经是 `travel-plan/` 文件夹，直接放进 `~/.claude/skills/`。）
+2. 在 Claude Code 里输入 `/travel-plan`，或直接用自然语言说需求，比如「帮我做个京都 3 天的旅行计划」。
+3. 生成的 `index.html` 会保存在当前目录，Claude 会告诉你路径，双击用浏览器打开即可。
+
+### 方法三：复制 Prompt（不用 Skill 框架）
+
+打开 `prompt.md`，把整段复制给任意 AI，填上你的需求。
+
+### 方法四：自己改数据手动生成
+
 ```bash
 # 1. 复制模板，改成你的行程
 cp templates/plan-template.json my-plan.json
@@ -47,8 +61,12 @@ python3 scripts/render.py my-plan.json -o index.html
 ## 文件结构
 
 ```
-travel-plan-skill/
-├── SKILL.md                        # Skill 定义：流程、规则、质量检查
+TravelPlanSkill/                    # 本仓库里的项目文件夹
+├── travel-plan.zip                 # claude.ai 上传包：解压后是 travel-plan/ 文件夹
+│                                   # （内含 SKILL.md、scripts/render.py、
+│                                   #   templates/plan-template.json、LICENSE）
+├── SKILL.md                        # Skill 定义（name: travel-plan）：流程、规则、质量检查
+├── LICENSE                         # PolyForm Noncommercial 1.0.0（不可商用）
 ├── prompt.md                       # 复制即用的提示词
 ├── scripts/render.py               # plan.json → 交互 HTML（零依赖）
 ├── tests/conflict.test.mjs         # 冲突检测/跨天移动/保存的自动化测试（node tests/conflict.test.mjs）
@@ -57,6 +75,8 @@ travel-plan-skill/
     ├── japan-7days/                # 多城市：东京→京都→大阪，含来回交通
     └── kyoto-3days/                # 单城市：京都 3 天（旧格式兼容）
 ```
+
+注意命名：Skill 名是 `travel-plan`，所以 claude.ai 上传包里、以及 Claude Code 的 `~/.claude/skills/` 里，文件夹都必须叫 `travel-plan`；仓库里的项目文件夹叫 `TravelPlanSkill`，复制到 `~/.claude/skills/` 时记得改名（或直接解压 `travel-plan.zip`）。
 
 ## 多城市数据长什么样
 
