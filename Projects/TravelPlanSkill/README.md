@@ -1,6 +1,6 @@
 # 旅行计划 Skill ✈️
 
-说一句话，生成一个**可点击交互的旅行计划页面**，支持**多城市 + 来回交通 + 提前预约 Todo + 页面自由编辑**：路线总览一眼看清、要提前订的票和预约排成清单、逐日行程点着切换、预算花在哪一目了然、每个地点一键跳地图、打包清单能勾选。
+说一句话，生成一个**可点击交互的旅行计划页面**，支持**多城市 + 来回交通 + 提前预约 Todo + 页面自由调整**：路线总览一眼看清、要提前订的票和预约排成清单、逐日行程点着切换、预算花在哪一目了然、每个地点一键跳地图、打包清单能勾选。
 
 ![页面长这样](https://img.shields.io/badge/单文件HTML-离线可用-brightgreen)
 
@@ -27,24 +27,14 @@
 
 ## 怎么用
 
+这个 Skill 是用 Anthropic 官方的 **skill-creator** 流程做出来的：先说清要做什么、什么时候触发，再写 SKILL.md、跑测试用例、校验、打包。想自己做一个 Skill，方法在最后。
+
 ### 方法一：claude.ai 网页版（最简单，不用装任何东西）
 
-1. 准备 **`travel-plan.zip`** 上传包。注意：**这个 zip 不在本仓库里**（仓库只放源文件），有两种拿法：
-   - **直接用现成的 zip**：用视频简介 / 分享里附带的 `travel-plan.zip` 文件（不要解压，直接上传）。
-   - **从仓库自己打包**：克隆本仓库后，按下面命令把源文件组装成 `travel-plan/` 文件夹再压缩（zip 里顶层必须是 `travel-plan/`，内含 `SKILL.md`、`scripts/render.py`、`templates/plan-template.json`、`LICENSE`）：
-
-     ```bash
-     git clone https://github.com/ArthurZhou1/AIEngPractice.git
-     mkdir -p travel-plan/scripts travel-plan/templates
-     cp AIEngPractice/Projects/TravelPlanSkill/SKILL.md AIEngPractice/Projects/TravelPlanSkill/LICENSE travel-plan/
-     cp AIEngPractice/Projects/TravelPlanSkill/scripts/render.py travel-plan/scripts/
-     cp AIEngPractice/Projects/TravelPlanSkill/templates/plan-template.json travel-plan/templates/
-     zip -r travel-plan.zip travel-plan
-     ```
-
-2. 打开 [claude.ai](https://claude.ai)，进 **Settings → Capabilities**，打开 **Code execution**（代码执行）。免费版 / Pro / Max 都可以上传 Skill。
-3. 进 **Customize → Skills**，点上传，把 `travel-plan.zip` 传上去。
-4. 新开一个对话，直接说你的需求，比如：
+1. 拿到上传包 `travel-plan.zip`（不要解压）。仓库里只放源代码，打包方法见下面「自己打包」；视频简介附带的文件可直接用。
+2. 打开 [claude.ai](https://claude.ai)，进 **Settings → Capabilities**，打开 **Code execution and file creation**（代码执行和文件创建）。Free / Pro / Max 都可以上传自己的 Skill。
+3. 进 **Customize → Skills**，点 **+**，选 **+ Create skill → Upload a skill**，把 `travel-plan.zip` 传上去并打开它。
+4. 新开一个对话，直接说需求，比如：
 
    > 我从上海出发，东京 2 晚、京都 3 晚、大阪 2 晚，2 个人，预算 50 万日元，喜欢美食和老街，节奏适中。帮我做旅行计划。
 
@@ -52,11 +42,25 @@
 
 ### 方法二：Claude Code（命令行）
 
-1. 把 Skill 放进 `~/.claude/skills/`，文件夹名必须叫 **`travel-plan`**（和 Skill 名一致），最终路径是 `~/.claude/skills/travel-plan/SKILL.md`。两种拿法：
-   - 有现成的 `travel-plan.zip`：`unzip travel-plan.zip -d ~/.claude/skills/`（zip 里已经是 `travel-plan/` 文件夹）。
-   - 从仓库来：先按方法一的命令组装出 `travel-plan/` 文件夹，再 `mkdir -p ~/.claude/skills && cp -r travel-plan ~/.claude/skills/`。（仓库里的项目文件夹叫 `TravelPlanSkill`，不能原样改个名就完事——里面还混着示例和测试文件；按上面只取 `SKILL.md`、`LICENSE`、`scripts/render.py`、`templates/plan-template.json` 四件。）
+1. 克隆仓库，把 Skill 文件夹放进 `~/.claude/skills/`（文件夹名就是 `travel-plan`，和 Skill 名一致）：
+
+   ```bash
+   git clone https://github.com/ArthurZhou1/AIEngPractice.git
+   mkdir -p ~/.claude/skills
+   cp -r AIEngPractice/Projects/TravelPlanSkill/travel-plan ~/.claude/skills/
+   ```
+
 2. Claude Code 需要付费计划。在 Claude Code 里输入 `/travel-plan`，或直接用自然语言说需求，比如「帮我做个京都 3 天的旅行计划」。
 3. 生成的 `index.html` 会保存在当前目录，Claude 会告诉你路径，双击用浏览器打开即可。
+
+### 自己打包上传包
+
+```bash
+cd AIEngPractice/Projects/TravelPlanSkill
+zip -r travel-plan.zip travel-plan
+```
+
+zip 里顶层必须是 `travel-plan/` 文件夹，内含 `SKILL.md`，这是 claude.ai 的上传格式要求。
 
 ### 方法三：复制 Prompt（不用 Skill 框架）
 
@@ -65,29 +69,35 @@
 ### 方法四：自己改数据手动生成
 
 ```bash
-# 1. 复制模板，改成你的行程
-cp templates/plan-template.json my-plan.json
-# 2. 生成页面（Python 3 自带，不用装任何东西）
-python3 scripts/render.py my-plan.json -o index.html
-# 3. 双击 index.html 打开
+cp travel-plan/assets/plan-template.json my-plan.json
+python3 travel-plan/scripts/render.py my-plan.json -o index.html
+# 双击 index.html 打开
 ```
+
+### 想自己做一个 Skill？用 skill-creator
+
+skill-creator 是 Anthropic 官方做 Skill 的 Skill，这个旅行计划 Skill 就是按它的流程做的：
+
+- **claude.ai**：先在 Settings → Capabilities 打开 Code execution and file creation，再到 Customize → Skills 打开 Anthropic 提供的 skill-creator，新开对话说「用 skill-creator 帮我做一个 skill：……」，它会问你这个 Skill 做什么、什么时候触发、输出长什么样，然后帮你写、拿测试例子试、改好打包。
+- **Claude Code**：先装插件 `/plugin install skill-creator@claude-plugins-official`，然后同样用一句话说清你想做的 Skill，它会走访谈、起草、测试、改进、打包的流程。
 
 ## 文件结构
 
 ```
-TravelPlanSkill/                    # 本仓库里的项目文件夹（仓库里没有 zip，见方法一自己打包）
-├── SKILL.md                        # Skill 定义（name: travel-plan）：流程、规则、质量检查
-├── LICENSE                         # PolyForm Noncommercial 1.0.0（不可商用）
+TravelPlanSkill/
+├── travel-plan/                    # Skill 本体（文件夹名 = Skill 名）
+│   ├── SKILL.md                    # 触发说明 + 工作流程
+│   ├── scripts/render.py           # 计划数据 → 交互 HTML（零依赖）
+│   ├── references/plan-format.md   # 数据字段结构（需要时才读）
+│   ├── assets/plan-template.json   # 空模板
+│   └── LICENSE                     # PolyForm Noncommercial 1.0.0（不可商用）
+├── evals/evals.json                # skill-creator 流程的测试用例
 ├── prompt.md                       # 复制即用的提示词
-├── scripts/render.py               # plan.json → 交互 HTML（零依赖）
-├── tests/conflict.test.mjs         # 冲突检测/跨天移动/保存的自动化测试（node tests/conflict.test.mjs）
-├── templates/plan-template.json    # 空模板
+├── tests/conflict.test.mjs         # 冲突检测/跨天移动/保存的自动化测试
 └── examples/
     ├── japan-7days/                # 多城市：东京→京都→大阪，含来回交通
     └── kyoto-3days/                # 单城市：京都 3 天（旧格式兼容）
 ```
-
-注意命名：Skill 名是 `travel-plan`，所以 claude.ai 上传包（`travel-plan.zip`，不在仓库里，用附带文件或按方法一自己打包）里、以及 Claude Code 的 `~/.claude/skills/` 里，文件夹都必须叫 `travel-plan`；仓库里的项目文件夹叫 `TravelPlanSkill`，组装时只取上面四件源文件。
 
 ## 多城市数据长什么样
 
