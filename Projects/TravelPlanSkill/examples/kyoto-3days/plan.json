@@ -1,0 +1,270 @@
+{
+  "budget_total": 120000,
+  "currency": "¥",
+  "dates": "示例行程（日期可改）",
+  "days": [
+    {
+      "date": "抵达日",
+      "items": [
+        {
+          "category": "tickets",
+          "cost": 1000,
+          "name": "清水寺",
+          "note": "早点到避开人流；门票为估算",
+          "place": "清水寺",
+          "time": "09:00",
+          "transport_to_next": "步行下坡约 15 分钟到三年坂",
+          "duration_min": 120
+        },
+        {
+          "category": "other",
+          "cost": 0,
+          "name": "三年坂 · 二年坂散步",
+          "note": "石板路老街，适合拍照买小吃",
+          "place": "三年坂",
+          "time": "11:00",
+          "transport_to_next": "步行约 10 分钟",
+          "duration_min": 60
+        },
+        {
+          "category": "food",
+          "cost": 6000,
+          "name": "午餐：汤豆腐或荞麦面",
+          "note": "两人估算，热门店建议提前订位",
+          "place": "祇园",
+          "time": "12:30",
+          "transport_to_next": "步行约 5 分钟",
+          "duration_min": 90
+        },
+        {
+          "category": "tickets",
+          "cost": 0,
+          "name": "八坂神社",
+          "note": "免费参拜，朱红色楼门很出片",
+          "place": "八坂神社",
+          "time": "14:00",
+          "transport_to_next": "步行穿过花见小路",
+          "duration_min": 60
+        },
+        {
+          "category": "shopping",
+          "cost": 4000,
+          "name": "花见小路 · 祇园散步",
+          "note": "伴手礼预算估算；注意不要追拍艺伎",
+          "place": "花见小路",
+          "time": "15:30",
+          "transport_to_next": "步行回酒店休息",
+          "duration_min": 120
+        },
+        {
+          "category": "food",
+          "cost": 10000,
+          "name": "晚餐：先斗町小巷居酒屋",
+          "note": "两人估算，鸭川边夜景好",
+          "place": "先斗町",
+          "time": "18:30",
+          "transport_to_next": "",
+          "duration_min": 90
+        }
+      ],
+      "label": "第 1 天",
+      "theme": "东山经典线：清水寺到祇园"
+    },
+    {
+      "date": "岚山日",
+      "items": [
+        {
+          "category": "other",
+          "cost": 0,
+          "name": "嵯峨野竹林小径",
+          "note": "越早人越少",
+          "place": "嵐山竹林の小径",
+          "time": "08:30",
+          "transport_to_next": "步行约 10 分钟",
+          "duration_min": 60
+        },
+        {
+          "category": "tickets",
+          "cost": 1000,
+          "name": "天龙寺",
+          "note": "庭园门票估算",
+          "place": "天龍寺",
+          "time": "10:00",
+          "transport_to_next": "步行约 8 分钟",
+          "duration_min": 60
+        },
+        {
+          "category": "other",
+          "cost": 0,
+          "name": "渡月桥 · 桂川散步",
+          "note": "桥边买杯咖啡坐一会儿",
+          "place": "渡月橋",
+          "time": "11:30",
+          "transport_to_next": "步行到岚山站",
+          "duration_min": 60
+        },
+        {
+          "category": "food",
+          "cost": 5000,
+          "name": "午餐：岚山站前小吃街",
+          "note": "两人估算",
+          "place": "嵐山駅",
+          "time": "12:30",
+          "transport_to_next": "嵯峨野小火车需提前订票（估算含在门票里）",
+          "duration_min": 90
+        },
+        {
+          "category": "tickets",
+          "cost": 1760,
+          "name": "嵯峨野观光小火车",
+          "note": "两人票价估算，旺季务必提前订",
+          "place": "トロッコ嵯峨駅",
+          "time": "14:30",
+          "transport_to_next": "JR 回京都站约 15 分钟，交通费估算",
+          "duration_min": 120
+        },
+        {
+          "category": "food",
+          "cost": 6000,
+          "name": "回市区 · 锦市场逛吃",
+          "note": "「京都的厨房」，边逛边吃当晚餐",
+          "place": "錦市場",
+          "time": "17:00",
+          "transport_to_next": "",
+          "duration_min": 90
+        }
+      ],
+      "label": "第 2 天",
+      "theme": "岚山：竹林、渡月桥与小火车"
+    },
+    {
+      "date": "返程日",
+      "items": [
+        {
+          "category": "other",
+          "cost": 0,
+          "name": "伏见稻荷大社千本鸟居",
+          "note": "只爬到半山观景台即可，约 1 小时往返",
+          "place": "伏見稲荷大社",
+          "time": "08:00",
+          "transport_to_next": "JR 奈良线回京都站约 5 分钟",
+          "duration_min": 60
+        },
+        {
+          "category": "shopping",
+          "cost": 8000,
+          "name": "京都站买伴手礼",
+          "note": "抹茶点心预算估算",
+          "place": "京都駅",
+          "time": "11:00",
+          "transport_to_next": "机场巴士或 JR 特急去关西机场",
+          "duration_min": 60
+        },
+        {
+          "category": "food",
+          "cost": 4000,
+          "name": "午餐：京都站拉面小路",
+          "note": "两人估算",
+          "place": "京都拉麺小路",
+          "time": "12:30",
+          "transport_to_next": "去机场交通费估算",
+          "duration_min": 90
+        },
+        {
+          "category": "transport",
+          "cost": 7000,
+          "name": "出发去机场",
+          "note": "两人机场交通估算，预留充足时间",
+          "place": "京都駅",
+          "time": "14:00",
+          "transport_to_next": "",
+          "duration_min": 30
+        }
+      ],
+      "label": "第 3 天",
+      "theme": "伏见稻荷 + 买伴手礼"
+    }
+  ],
+  "destination": "京都 Kyoto",
+  "lodging": [
+    {
+      "name": "四条河原町附近酒店",
+      "nights": 2,
+      "note": "住市中心，公交地铁都方便；价格为估算，订房时以平台为准",
+      "total_cost": 36000
+    }
+  ],
+  "packing": [
+    "护照",
+    "充电宝",
+    "转换插头",
+    "舒适的步行鞋",
+    "薄外套",
+    "雨伞",
+    "常用药",
+    "现金（小店用）",
+    "交通卡/手机支付",
+    "相机"
+  ],
+  "tips": [
+    "所有金额为日元估算，门票与营业时间出行前查官网",
+    "热门餐厅和小火车提前订，现场排队很费时间",
+    "京都公交一日券是否划算看当天行程，市中心步行+地铁往往更省心",
+    "寺社参拜保持安静，拍照先看标识"
+  ],
+  "title": "京都 3 天慢旅行",
+  "todos": [
+    {
+      "category": "签证证件",
+      "done": false,
+      "due": "出发前 60 天",
+      "due_days_before": 60,
+      "link": "https://www.google.com/search?q=%E6%97%A5%E6%9C%AC%E7%AD%BE%E8%AF%81+%E5%8A%9E%E7%90%86",
+      "note": "护照有效期不足 6 个月先换发；以领馆/代办最新要求为准。",
+      "priority": "高",
+      "title": "检查护照有效期 + 办日本签证"
+    },
+    {
+      "category": "住宿",
+      "city": "京都",
+      "done": false,
+      "due": "出发前 40 天",
+      "due_days_before": 40,
+      "note": "优先可免费取消房型。",
+      "priority": "高",
+      "title": "订京都酒店（四条河原町一带）"
+    },
+    {
+      "category": "门票预约",
+      "city": "京都",
+      "day": "岚山日",
+      "done": false,
+      "due": "出发前 21 天",
+      "due_days_before": 21,
+      "link": "https://www.google.com/search?q=Sagano+Romantic+Train+tickets+official",
+      "note": "旺季紧俏；开售时间和余票以官网为准，需核实。",
+      "priority": "中",
+      "title": "订嵯峨野观光小火车票"
+    },
+    {
+      "category": "餐厅预约",
+      "city": "京都",
+      "done": false,
+      "due": "出发前 14 天",
+      "due_days_before": 14,
+      "note": "热门店提前订位，以店铺官网为准。",
+      "priority": "中",
+      "title": "预约想吃的餐厅"
+    },
+    {
+      "category": "其他",
+      "done": false,
+      "due": "出发前 5 天",
+      "due_days_before": 5,
+      "note": "落地激活流量；现金备适量，小店和门票常用。",
+      "priority": "低",
+      "title": "买 eSIM / 流量卡 + 换日元"
+    }
+  ],
+  "travelers": 2
+}
