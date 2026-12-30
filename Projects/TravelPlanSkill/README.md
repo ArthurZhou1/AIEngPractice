@@ -29,7 +29,19 @@
 
 ### 方法一：claude.ai 网页版（最简单，不用装任何东西）
 
-1. 在本仓库下载 **`travel-plan.zip`**（就在 `Projects/TravelPlanSkill/` 文件夹里，点开文件再点 Download；不要解压）。
+1. 准备 **`travel-plan.zip`** 上传包。注意：**这个 zip 不在本仓库里**（仓库只放源文件），有两种拿法：
+   - **直接用现成的 zip**：用视频简介 / 分享里附带的 `travel-plan.zip` 文件（不要解压，直接上传）。
+   - **从仓库自己打包**：克隆本仓库后，按下面命令把源文件组装成 `travel-plan/` 文件夹再压缩（zip 里顶层必须是 `travel-plan/`，内含 `SKILL.md`、`scripts/render.py`、`templates/plan-template.json`、`LICENSE`）：
+
+     ```bash
+     git clone https://github.com/ArthurZhou1/AIEngPractice.git
+     mkdir -p travel-plan/scripts travel-plan/templates
+     cp AIEngPractice/Projects/TravelPlanSkill/SKILL.md AIEngPractice/Projects/TravelPlanSkill/LICENSE travel-plan/
+     cp AIEngPractice/Projects/TravelPlanSkill/scripts/render.py travel-plan/scripts/
+     cp AIEngPractice/Projects/TravelPlanSkill/templates/plan-template.json travel-plan/templates/
+     zip -r travel-plan.zip travel-plan
+     ```
+
 2. 打开 [claude.ai](https://claude.ai)，进 **Settings → Capabilities**，打开 **Code execution**（代码执行）。免费版 / Pro / Max 都可以上传 Skill。
 3. 进 **Customize → Skills**，点上传，把 `travel-plan.zip` 传上去。
 4. 新开一个对话，直接说你的需求，比如：
@@ -40,8 +52,10 @@
 
 ### 方法二：Claude Code（命令行）
 
-1. 下载本仓库，把 `Projects/TravelPlanSkill/` 文件夹复制到 `~/.claude/skills/` 并**改名为 `travel-plan`**（文件夹名必须和 Skill 名一致），即最终路径是 `~/.claude/skills/travel-plan/SKILL.md`。（也可以解压 `travel-plan.zip`，里面已经是 `travel-plan/` 文件夹，直接放进 `~/.claude/skills/`。）
-2. 在 Claude Code 里输入 `/travel-plan`，或直接用自然语言说需求，比如「帮我做个京都 3 天的旅行计划」。
+1. 把 Skill 放进 `~/.claude/skills/`，文件夹名必须叫 **`travel-plan`**（和 Skill 名一致），最终路径是 `~/.claude/skills/travel-plan/SKILL.md`。两种拿法：
+   - 有现成的 `travel-plan.zip`：`unzip travel-plan.zip -d ~/.claude/skills/`（zip 里已经是 `travel-plan/` 文件夹）。
+   - 从仓库来：先按方法一的命令组装出 `travel-plan/` 文件夹，再 `mkdir -p ~/.claude/skills && cp -r travel-plan ~/.claude/skills/`。（仓库里的项目文件夹叫 `TravelPlanSkill`，不能原样改个名就完事——里面还混着示例和测试文件；按上面只取 `SKILL.md`、`LICENSE`、`scripts/render.py`、`templates/plan-template.json` 四件。）
+2. Claude Code 需要付费计划。在 Claude Code 里输入 `/travel-plan`，或直接用自然语言说需求，比如「帮我做个京都 3 天的旅行计划」。
 3. 生成的 `index.html` 会保存在当前目录，Claude 会告诉你路径，双击用浏览器打开即可。
 
 ### 方法三：复制 Prompt（不用 Skill 框架）
@@ -61,10 +75,7 @@ python3 scripts/render.py my-plan.json -o index.html
 ## 文件结构
 
 ```
-TravelPlanSkill/                    # 本仓库里的项目文件夹
-├── travel-plan.zip                 # claude.ai 上传包：解压后是 travel-plan/ 文件夹
-│                                   # （内含 SKILL.md、scripts/render.py、
-│                                   #   templates/plan-template.json、LICENSE）
+TravelPlanSkill/                    # 本仓库里的项目文件夹（仓库里没有 zip，见方法一自己打包）
 ├── SKILL.md                        # Skill 定义（name: travel-plan）：流程、规则、质量检查
 ├── LICENSE                         # PolyForm Noncommercial 1.0.0（不可商用）
 ├── prompt.md                       # 复制即用的提示词
@@ -76,7 +87,7 @@ TravelPlanSkill/                    # 本仓库里的项目文件夹
     └── kyoto-3days/                # 单城市：京都 3 天（旧格式兼容）
 ```
 
-注意命名：Skill 名是 `travel-plan`，所以 claude.ai 上传包里、以及 Claude Code 的 `~/.claude/skills/` 里，文件夹都必须叫 `travel-plan`；仓库里的项目文件夹叫 `TravelPlanSkill`，复制到 `~/.claude/skills/` 时记得改名（或直接解压 `travel-plan.zip`）。
+注意命名：Skill 名是 `travel-plan`，所以 claude.ai 上传包（`travel-plan.zip`，不在仓库里，用附带文件或按方法一自己打包）里、以及 Claude Code 的 `~/.claude/skills/` 里，文件夹都必须叫 `travel-plan`；仓库里的项目文件夹叫 `TravelPlanSkill`，组装时只取上面四件源文件。
 
 ## 多城市数据长什么样
 
